@@ -1,6 +1,6 @@
 import express from "express";
 import jwt from "jsonwebtoken";
-// import { user, PRIVATE_KEY, tokenValidated } from "./config/auth.js";
+import { user, PRIVATE_KEY, tokenValidated } from "./config/auth.js";
 
 const PORT = 8081;
 
@@ -24,7 +24,7 @@ app.get("/login", (req, res) => {
     if (!correctPassword)
       return res.status(401).send("Invalid email or password");
 
-    const token = jsonwebtoken.sign(
+    const token = jwt.sign(
       { user: JSON.stringify(user) },
       PRIVATE_KEY,
       { expiresIn: "60m" }
